@@ -7,6 +7,7 @@ include $(THEOS)/makefiles/common.mk
 TWEAK_NAME = MyCustomTweak
 
 MyCustomTweak_FILES = Tweak.x
+MyCustomTweak_FRAMEWORKS = UIKit
 MyCustomTweak_CFLAGS = -fobjc-arc
 
 include $(THEOS_MAKE_PATH)/tweak.mk
