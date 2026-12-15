@@ -1,0 +1,24 @@
+name: Build Rootless Tweak
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Theos and Build DEB
+        uses: Biermann/theos-action@v1
+        with:
+          args: clean package
+
+      - name: Upload DEB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyCustomTweak-Rootless-DEB
+          path: packages/*.deb
